@@ -65,6 +65,24 @@ export { AnkrProvider } from "./provider-ankr.js";
 export { CloudflareProvider } from "./provider-cloudflare.js";
 export { ChainstackProvider } from "./provider-chainstack.js";
 export { EtherscanProvider, EtherscanPlugin } from "./provider-etherscan.js";
+export {
+    HolosolJsonRpcProvider,
+    HOLOSOL_EVM_BASE_URL,
+    HOLOSOL_EVM_CHAINS,
+    HOLOSOL_EVM_CHAIN_BY_ID,
+    HOLOSOL_PAYMENT_REQUIRED_HEADER,
+    HOLOSOL_PAYMENT_RESPONSE_HEADER,
+    HOLOSOL_PAYMENT_SIGNATURE_HEADER,
+    HOLOSOL_PREFERRED_FACILITATORS,
+    HOLOSOL_X402_VERSION,
+    claimHolosolZeroSdkSession,
+    createHolosolX402GetUrl,
+    decodeHolosolBase64Json,
+    encodeHolosolBase64Json,
+    resolveHolosolEvmChain,
+    resolveHolosolEvmUrl,
+    selectHolosolPaymentRequirement,
+} from "./provider-holosol.js";
 export { InfuraProvider, InfuraWebSocketProvider } from "./provider-infura.js";
 export { PocketProvider } from "./provider-pocket.js";
 export { QuickNodeProvider } from "./provider-quicknode.js";
@@ -120,6 +138,26 @@ export type {
 } from "./provider-browser.js";
 
 export type { FallbackProviderOptions } from "./provider-fallback.js";
+
+export type {
+    HolosolEvmChainInfo,
+    HolosolEvmChainInput,
+    HolosolEvmChainSlug,
+    HolosolEvmUrlOptions,
+    HolosolJsonRpcProviderOptions,
+    HolosolPaymentMetrics,
+    HolosolPaymentPayHandler,
+    HolosolPaymentPayload,
+    HolosolPaymentRequired,
+    HolosolPaymentRequirements,
+    HolosolPaymentResource,
+    HolosolPaymentResponse,
+    HolosolRequirementSelectorOptions,
+    HolosolX402Options,
+    HolosolX402SessionState,
+    HolosolZeroSdkClaimOptions,
+    HolosolZeroSdkClaimResult,
+} from "./provider-holosol.js";
 
 export type {
     JsonRpcPayload, JsonRpcResult, JsonRpcError,

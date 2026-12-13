@@ -116,6 +116,34 @@ A special thanks to these services for providing community resources:
 - [Etherscan](https://etherscan.io/)
 - [INFURA](https://infura.io/)
 - [Alchemy](https://dashboard.alchemyapi.io/signup?referral=55a35117-028e-4b7c-9e47-e275ad0acc6d)
+- [Holosol x402 SuperRPC](https://holosol.xyz/) (13 EVM chains, zero-signup pay-per-call x402 v2 & Zero-SDK `/s/{token}` URLs)
+
+
+Holosol x402 SuperRPC Quick Start
+---------------------------------
+
+`HolosolJsonRpcProvider` connects to all 13 Holosol EVM chains (`ethereum`, `base`, `arbitrum`, `optimism`, `polygon`, `avalanche`, `bnb`, `monad`, `sei`, `xlayer`, `hyperevm`, `elysium`, `robinhood` / `4663`) over `https://holosol.xyz/evm/{chain}` or Zero-SDK `https://holosol.xyz/s/{token}/evm/{chain}` with automatic HTTP `402 PAYMENT-REQUIRED` x402 v2 negotiation and session reuse.
+
+```ts
+import { HolosolJsonRpcProvider } from "ethers";
+
+// 1. x402 v2 auto-pay (retries HTTP 402 with PAYMENT-SIGNATURE and caches sessionToken)
+const provider = new HolosolJsonRpcProvider("base", {
+    payHandler: async (required, selected) => ({
+        x402Version: 2,
+        resource: required.resource,
+        accepted: selected,
+        payload: { /* signed EIP-3009 or gasless Solana USDC tx */ },
+    }),
+});
+
+const blockNumber = await provider.getBlockNumber();
+
+// 2. Zero-SDK plain session URL (https://holosol.xyz/s/{token}/evm/robinhood)
+const zeroSdkProvider = new HolosolJsonRpcProvider("robinhood", {
+    zeroSdkToken: "hs_your_funded_session_token",
+});
+```
 
 
 Extension Packages
