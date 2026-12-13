@@ -719,7 +719,9 @@ export function createHolosolX402GetUrl(
                     getHeaderCaseInsensitive(resp.headers, "x-holosol-exec-us") ?? "0"
                 );
                 const actualCredits = Number(
-                    getHeaderCaseInsensitive(resp.headers, "x-holosol-actual-credits") ?? "0"
+                    getHeaderCaseInsensitive(resp.headers, "x-holosol-credits-charged") ??
+                    getHeaderCaseInsensitive(resp.headers, "x-holosol-actual-credits") ??
+                    "0"
                 );
                 const remainingRaw = getHeaderCaseInsensitive(
                     resp.headers,
@@ -788,7 +790,9 @@ export async function claimHolosolZeroSdkSession(
         return acc;
     }, <Record<HolosolEvmChainSlug, string>>{ });
 
-    let solanaUrl = `${ origin }/s/${ encodeURIComponent(sessionToken) }/rpc`;
+    let solanaUrl = typeof(raw.rpcUrl) === "string" && raw.rpcUrl.trim()
+        ? raw.rpcUrl.trim()
+        : `${ origin }/s/${ encodeURIComponent(sessionToken) }`;
     if (options.appId) {
         solanaUrl = appendQueryParam(solanaUrl, "app", options.appId);
     }

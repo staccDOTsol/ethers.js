@@ -432,7 +432,7 @@ function createHolosolX402GetUrl(options = {}, sessionState) {
             }
             if (onPaymentResponse) {
                 const execUs = Number(getHeaderCaseInsensitive(resp.headers, "x-holosol-exec-us") ?? "0");
-                const actualCredits = Number(getHeaderCaseInsensitive(resp.headers, "x-holosol-actual-credits") ?? "0");
+                const actualCredits = Number(getHeaderCaseInsensitive(resp.headers, "x-holosol-credits-charged") ?? getHeaderCaseInsensitive(resp.headers, "x-holosol-actual-credits") ?? "0");
                 const remainingRaw = getHeaderCaseInsensitive(resp.headers, "x-holosol-credits-remaining");
                 const creditsRemaining = remainingRaw != null
                     ? Number(remainingRaw)
@@ -487,7 +487,9 @@ async function claimHolosolZeroSdkSession(options = {}) {
         });
         return acc;
     }, {});
-    let solanaUrl = `${origin}/s/${encodeURIComponent(sessionToken)}/rpc`;
+    let solanaUrl = typeof (raw.rpcUrl) === "string" && raw.rpcUrl.trim()
+        ? raw.rpcUrl.trim()
+        : `${origin}/s/${encodeURIComponent(sessionToken)}`;
     if (options.appId) {
         solanaUrl = appendQueryParam(solanaUrl, "app", options.appId);
     }

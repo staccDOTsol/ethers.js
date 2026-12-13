@@ -417,7 +417,7 @@ describe("Test HolosolJsonRpcProvider", function () {
         });
         assert.strictEqual(claimAttempts, 2);
         assert.strictEqual(claimed.sessionToken, "hs_claimed_xyz");
-        assert.strictEqual(claimed.solanaUrl, "https://holosol.xyz/s/hs_claimed_xyz/rpc?app=cli");
+        assert.strictEqual(claimed.solanaUrl, "https://holosol.xyz/s/hs_claimed_xyz?app=cli");
         assert.strictEqual(Object.keys(claimed.evmUrls).length, 13);
         assert.strictEqual(claimed.evmUrls.robinhood, "https://holosol.xyz/s/hs_claimed_xyz/evm/robinhood?app=cli");
         assert.strictEqual(claimed.evmUrls.base, "https://holosol.xyz/s/hs_claimed_xyz/evm/base?app=cli");

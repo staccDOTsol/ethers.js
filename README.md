@@ -145,6 +145,26 @@ const zeroSdkProvider = new HolosolJsonRpcProvider("robinhood", {
 });
 ```
 
+Zero-fork / Zero-SDK drop-in options for stock `ethers` v6:
+
+```bash
+# 1. Mint a universal plain session URL via POST https://holosol.xyz/x402/claim:
+curl -sS -X POST https://holosol.xyz/x402/claim \
+  -H 'Content-Type: application/json' \
+  -d '{"chain":"base","txHash":"0x<confirmed_tx_hash>"}'
+# -> new JsonRpcProvider("https://holosol.xyz/s/<token>/evm/base")
+
+# 2. Local x402 RPC bridge (Node 20+, zero npm install; exposes http://127.0.0.1:8545/<chain>):
+curl -fsSL https://holosol.xyz/proxy.mjs | node --input-type=module
+
+# 3. Hosted zero-dep fetch drop-in for Node 20+ / Bun:
+curl -fsSL https://holosol.xyz/fetch.mjs -o holosol-fetch.mjs
+```
+
+Live Verification (Holosol Pulse & HX402):
+- Live Telemetry & Honest PMF: [https://holosol.xyz/pulse](https://holosol.xyz/pulse) (`GET https://holosol.xyz/pulse/api/snapshot`)
+- HX402 Token-2022 Genesis Mint: `CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D` (`curl -sS https://holosol.xyz/api/x402/t22/CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D`)
+
 
 Extension Packages
 ------------------
